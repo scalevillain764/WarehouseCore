@@ -3,4 +3,4 @@
 public sealed record LogInUserResponse(
     Ulid userId,
     string Login,
-    string Password);
+    string AccessToken);
