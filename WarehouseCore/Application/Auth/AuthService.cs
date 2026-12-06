@@ -1,5 +1,4 @@
-﻿
-using Application.Auth.Requests;
+﻿using Application.Auth.Requests;
 using Application.Auth.Responses;
 using Application.Auth.TokenService;
 using Application.CompanyContext;

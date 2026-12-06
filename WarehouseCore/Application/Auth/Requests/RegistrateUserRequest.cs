@@ -6,5 +6,5 @@ public record RegistrateUserRequest(
     string FirstName,
     string SecondName,
     string Password,
-    UserType Type
+    UserType? Type
     );
