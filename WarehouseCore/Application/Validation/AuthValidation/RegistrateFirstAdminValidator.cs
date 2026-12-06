@@ -7,15 +7,15 @@ public class RegistrateFirstAdminValidator : AbstractValidator<RegistrateFirstAd
     public RegistrateFirstAdminValidator()
     {
         RuleFor(x => x.FirstName)
-            .NotEmpty().WithMessage("This field is required")
+            .NotEmpty().WithMessage("This field can not be empty")
             .MaximumLength(50).WithMessage("Max length is 50");
 
         RuleFor(x => x.SecondName)
-            .NotEmpty().WithMessage("This field is required")
+            .NotEmpty().WithMessage("This field can not be empty")
             .MaximumLength(50).WithMessage("Max length is 50");
 
         RuleFor(x => x.Password)
-            .NotEmpty().WithMessage("This field is required")
+            .NotEmpty().WithMessage("This field can not be empty")
             .MaximumLength(50).WithMessage("Max length is 50");
     }
 }
