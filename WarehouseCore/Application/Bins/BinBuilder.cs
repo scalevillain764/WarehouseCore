@@ -8,7 +8,7 @@ using Application.CompanyContext;
 
 namespace Application.Bins
 {
-    public class BinBuilder
+    public class BinBuilder : IBinService
     {
         private readonly WmsDbContext _context;
         private readonly ICurrentCompanyContext _currentCompany;
