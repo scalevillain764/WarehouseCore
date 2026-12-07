@@ -4,8 +4,8 @@ namespace Application.Bins
 {
     public class CurrentCompanyContext : ICurrentCompanyContext
     {
-        private readonly HttpContextAccessor _accessor;
-        public CurrentCompanyContext(HttpContextAccessor accessor)
+        private readonly IHttpContextAccessor _accessor;
+        public CurrentCompanyContext(IHttpContextAccessor accessor)
         {
             _accessor = accessor;
         }

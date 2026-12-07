@@ -19,6 +19,9 @@ using System.IdentityModel.Tokens.Jwt;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using System.Text;
+using Presentation.Middlewares;
+using dotenv;
+using dotenv.net;
 
 namespace WarehouseCore
 {
@@ -26,17 +29,19 @@ namespace WarehouseCore
     {
         public static void Main(string[] args)
         {
+            DotEnv.Load();
+
             var builder = WebApplication.CreateBuilder(args);
 
             builder.Services.AddRazorPages();
-          
-            string connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
+            string connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+                ?? throw new InvalidOperationException("JWT Secret not found");
 
             if (string.IsNullOrEmpty(connectionString))
                 throw new InvalidDataException("Connection string can not be empty");
 
             // Fluent validation
-
             builder.Services.AddFluentValidationAutoValidation();
             builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
 
@@ -65,6 +70,8 @@ namespace WarehouseCore
             builder.Services.AddScoped<IWarehouseOperationService, WarehouseOperationService>();
             builder.Services.AddScoped<IWarehouseService, WarehouseService>();
             builder.Services.AddScoped<IZoneService, ZoneService>();
+            builder.Services.AddHttpContextAccessor();
+            builder.Services.AddScoped<UserLoginCreator>();
 
             // Auth
             builder.Services.AddAuthentication(options =>
@@ -98,6 +105,8 @@ namespace WarehouseCore
 
             app.UseRouting();
 
+            app.UseMiddleware<ExceptionMiddleware>();
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapStaticAssets();

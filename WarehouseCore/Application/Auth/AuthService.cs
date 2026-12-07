@@ -90,7 +90,7 @@ public class AuthService : IAuthService
         var quotedSchemaName = builder.QuoteIdentifier(
             newCompany.SchemaName);
 
-        await _registryContext.Database.ExecuteSqlRawAsync(
+        await _registryContext.Database.ExecuteSqlAsync(
             $"CREATE SCHEMA IF NOT EXISTS {quotedSchemaName}",
             token);
 
@@ -110,7 +110,7 @@ public class AuthService : IAuthService
 
             if (!adminResult.IsSuccess)
             {
-                await _registryContext.Database.ExecuteSqlRawAsync(
+                await _registryContext.Database.ExecuteSqlAsync(
                     $"DROP SCHEMA IF EXISTS {quotedSchemaName} CASCADE",
                     token);
 
@@ -172,7 +172,7 @@ public class AuthService : IAuthService
 
         var user = new User(
             userId,
-            request.Type,
+            (Domain.Models.UserType)request.Type,
             request.FirstName,
             request.SecondName,
             login,
