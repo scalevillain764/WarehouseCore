@@ -285,7 +285,7 @@ public class AuthService : IAuthService
         }
 
         if (string.IsNullOrEmpty(user.RefreshTokenHash) ||
-            !BCrypt.Net.BCrypt.Verify(
+            !BCrypt.Net.BCrypt.EnhancedVerify(
                 existingRefreshToken,
                 user.RefreshTokenHash))
         {

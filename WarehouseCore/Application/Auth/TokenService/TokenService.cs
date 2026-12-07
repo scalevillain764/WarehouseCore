@@ -54,7 +54,7 @@ public class TokenService : ITokenService
         string accessToken = CreateAccessToken(user.Id, user.FirstName, CompanyId);
         string refreshToken = CreateRefreshToken();
 
-        string refreshTokenHash = BCrypt.Net.BCrypt.HashPassword(refreshToken);
+        string refreshTokenHash = BCrypt.Net.BCrypt.EnhancedHashPassword(refreshToken);
 
         user.RefreshTokenHash = refreshTokenHash;
         user.RefreshTokenExpiersAt = DateTime.UtcNow.AddDays(7);
